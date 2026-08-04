@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestão Pecuária</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- CABEÇALHO -->
+    <header>
+        <h1>🐄 Sistema de Gestão Pecuária</h1>
+        <nav class="menu">
+            <button onclick="ir('home', event)" class="btn-menu ativo">Home</button>
+            <button onclick="ir('lote', event)" class="btn-menu">Cadastrar Lote</button>
+            <button onclick="ir('historico', event)" class="btn-menu">Histórico</button>
+        </nav>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main>
+
+        <!-- ============ PÁGINA HOME ============ -->
+        <section id="home" class="pagina">
+            <div class="container">
+                <h2>Bem-vindo ao Sistema!</h2>
+                <p>Gerencie seus lotes de gado com precisão e facilidade.</p>
+
+                <!-- CARD DE AUTENTICAÇÃO -->
+                <div class="card auth-card">
+                    <div class="auth-panel">
+                        <div class="auth-header">
+                            <h3 id="auth-title">🔐 Acesso ao Sistema</h3>
+                            <p id="auth-subtitle">Faça login para continuar com o seu perfil.</p>
+                        </div>
+
+                        <form id="form-login" class="form-inline auth-form active">
+                            <label for="login-email">E-mail</label>
+                            <input type="email" id="login-email" placeholder="Digite o e-mail" required>
+
+                            <label for="login-senha">Senha</label>
+                            <input type="password" id="login-senha" placeholder="Digite a sua senha" required>
+
+                            <button type="submit" class="btn-principal btn-auth">Entrar</button>
+                        </form>
+
+                        <form id="form-cadastro" class="form-inline auth-form" style="display: none;">
+                            <label for="cadastro-nome">Nome</label>
+                            <input type="text" id="cadastro-nome" placeholder="Digite o nome completo" required>
+
+                            <label for="cadastro-email">E-mail</label>
+                            <input type="email" id="cadastro-email" placeholder="Digite o e-mail" required>
+
+                            <label for="cadastro-senha">Senha</label>
+                            <input type="password" id="cadastro-senha" placeholder="Crie uma senha" required>
+
+                            <button type="submit" class="btn-principal btn-auth">Cadastrar conta</button>
+                        </form>
+
+                        <div class="auth-toggle">
+                            <button type="button" id="btn-toggle-auth" class="btn-text">Ainda não tem conta? Cadastre-se</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>👤 Usuário Atual</h3>
+                    <p id="usuario-atual">Nenhum usuário logado.</p>
+                    <button id="btn-logout" class="btn-principal" style="display: none;">Sair da sessão</button>
+                </div>
+
+                <!-- CARD DE CONEXÃO -->
+                <div class="card">
+                    <h3>🔗 Testar Conexão com Backend</h3>
+                    <button class="btn-principal" onclick="testarConexao()">Testar</button>
+                    <div id="status-conexao" class="resultado" style="display: none;">
+                        <p id="msg-status"></p>
+                    </div>
+                </div>
+
+                <!-- INFO DO SISTEMA -->
+                <div class="card">
+                    <h3>ℹ️ Sobre o Sistema</h3>
+                    <p>Este sistema permite:</p>
+                    <ul>
+                        <li>✅ Cadastrar novos lotes de gado</li>
+                        <li>✅ Calcular estimativas de ganho de peso</li>
+                        <li>✅ Estimar rendimento de carcaça</li>
+                        <li>✅ Visualizar histórico de lotes</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ PÁGINA CADASTRAR LOTE ============ -->
+        <section id="lote" class="pagina" style="display: none;">
+            <div class="container">
+                <h2>Cadastrar Novo Lote</h2>
+
+                <form id="formulario-lote" class="formulario">
+                    <div class="linha-dupla">
+                        <div class="grupo-form">
+                            <label for="raca">Raça: *</label>
+                            <select id="raca" required>
+                                <option value="">Carregando raças...</option>
+                            </select>
+                        </div>
+
+                        <div class="grupo-form">
+                            <label for="categoria">Categoria: *</label>
+                            <select id="categoria" required>
+                                <option value="">Selecione</option>
+                                <option value="boi">Boi</option>
+                                <option value="novilha">Novilha</option>
+                                <option value="vaca">Vaca</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="linha-dupla">
+                        <div class="grupo-form">
+                            <label for="quantidade">Quantidade de Animais: *</label>
+                            <input type="number" id="quantidade" min="1" placeholder="Ex: 10" required>
+                        </div>
+
+                        <div class="grupo-form">
+                            <label for="peso_compra">Peso Médio de Compra (kg): *</label>
+                            <input type="number" id="peso_compra" step="0.1" min="100" placeholder="Ex: 300" required>
+                        </div>
+                    </div>
+
+                    <div class="linha-dupla">
+                        <div class="grupo-form">
+                            <label for="preco_compra">Preço por Animal (R$): *</label>
+                            <input type="number" id="preco_compra" step="0.01" min="500" placeholder="Ex: 2000" required>
+                        </div>
+
+                        <div class="grupo-form">
+                            <label for="dias">Tempo de Criação (dias): *</label>
+                            <input type="number" id="dias" min="120" placeholder="Ex: 150" required>
+                        </div>
+                    </div>
+
+                    <div class="linha-dupla">
+                        <div class="grupo-form">
+                            <label for="peso_venda">Peso de Venda (kg): *</label>
+                            <input type="number" id="peso_venda" step="0.1" min="100" placeholder="Ex: 500" required>
+                        </div>
+
+                        <div class="grupo-form">
+                            <label for="preco_arroba">Preço da Arroba (R$): *</label>
+                            <input type="number" id="preco_arroba" step="0.01" min="1" placeholder="Ex: 300" required>
+                        </div>
+                    </div>
+
+                    <div class="linha-dupla">
+                        <div class="grupo-form">
+                            <label for="tipo_produtor">Tipo de Produtor: *</label>
+                            <select id="tipo_produtor" required>
+                                <option value="">Selecione</option>
+                                <option value="PF">PF</option>
+                                <option value="PJ">PJ</option>
+                                <option value="SE">SE</option>
+                            </select>
+                        </div>
+
+                        <div class="grupo-form">
+                            <label for="mesmo_estado">Mesmo Estado? *</label>
+                            <select id="mesmo_estado" required>
+                                <option value="">Selecione</option>
+                                <option value="SIM">Sim</option>
+                                <option value="NAO">Não</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="linha-dupla">
+                        <div class="grupo-form">
+                            <label for="aliquota_icms">Alíquota do ICMS (%):</label>
+                            <input type="number" id="aliquota_icms" step="0.01" min="0" placeholder="Ex: 15">
+                        </div>
+
+                        <div class="grupo-form">
+                            <label for="dias_transporte">Dias de Transporte:</label>
+                            <input type="number" id="dias_transporte" min="1" placeholder="Ex: 10">
+                        </div>
+                    </div>
+
+                    <div class="linha-dupla">
+                        <div class="grupo-form">
+                            <label for="qtd_refugo">Animais Refugo:</label>
+                            <input type="number" id="qtd_refugo" min="0" placeholder="Ex: 0">
+                        </div>
+
+                        <div class="grupo-form">
+                            <label for="valor_refugo">Valor por Animal Refugo (R$):</label>
+                            <input type="number" id="valor_refugo" step="0.01" min="0" placeholder="Ex: 250">
+                        </div>
+                    </div>
+
+                    <div class="linha-dupla">
+                        <div class="grupo-form">
+                            <label for="alimentacao">Alimentação (R$):</label>
+                            <input type="number" id="alimentacao" step="0.01" min="0" placeholder="Ex: 1000">
+                        </div>
+
+                        <div class="grupo-form">
+                            <label for="vacinas">Vacinas (R$):</label>
+                            <input type="number" id="vacinas" step="0.01" min="0" placeholder="Ex: 200">
+                        </div>
+                    </div>
+
+                    <div class="linha-dupla">
+                        <div class="grupo-form">
+                            <label for="medicamentos">Medicamentos (R$):</label>
+                            <input type="number" id="medicamentos" step="0.01" min="0" placeholder="Ex: 300">
+                        </div>
+
+                        <div class="grupo-form">
+                            <label for="frete">Frete (R$):</label>
+                            <input type="number" id="frete" step="0.01" min="0" placeholder="Ex: 40">
+                        </div>
+                    </div>
+
+                    <div class="linha-dupla">
+                        <div class="grupo-form">
+                            <label for="mao_de_obra">Mão de Obra (R$):</label>
+                            <input type="number" id="mao_de_obra" step="0.01" min="0" placeholder="Ex: 100">
+                        </div>
+
+                        <div class="grupo-form">
+                            <label for="documentacao">Documentação e Taxas (R$):</label>
+                            <input type="number" id="documentacao" step="0.01" min="0" placeholder="Ex: 210">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-principal btn-grande">Gerar Relatório do Lote</button>
+                </form>
+
+                <div id="resultado-lote" class="card resultado-card" style="display: none;">
+                    <h3>📊 Relatório Integrado do Lote</h3>
+
+                    <div class="grid-resultado">
+                        <div class="item-resultado">
+                            <span class="label">Ganho Médio Diário</span>
+                            <span class="valor" id="r-gmd">-</span>
+                            <span class="unidade">kg/dia</span>
+                        </div>
+
+                        <div class="item-resultado">
+                            <span class="label">Rendimento Esperado</span>
+                            <span class="valor" id="r-rendimento">-</span>
+                            <span class="unidade">%</span>
+                        </div>
+
+                        <div class="item-resultado">
+                            <span class="label">Peso Final Estimado</span>
+                            <span class="valor" id="r-peso-final">-</span>
+                            <span class="unidade">kg</span>
+                        </div>
+
+                        <div class="item-resultado">
+                            <span class="label">Peso de Carcaça</span>
+                            <span class="valor" id="r-carcaca">-</span>
+                            <span class="unidade">kg</span>
+                        </div>
+
+                        <div class="item-resultado">
+                            <span class="label">Arrobas por Animal</span>
+                            <span class="valor" id="r-arrobas">-</span>
+                            <span class="unidade">@</span>
+                        </div>
+
+                        <div class="item-resultado destaque">
+                            <span class="label">Total de Arrobas</span>
+                            <span class="valor" id="r-total-arrobas">-</span>
+                            <span class="unidade">@</span>
+                        </div>
+                    </div>
+
+                    <div class="report-grid">
+                        <div class="report-card">
+                            <h4>Resumo do Lote</h4>
+                            <div class="info-list">
+                                <div><span>Raça</span><strong id="res-raca">-</strong></div>
+                                <div><span>Categoria</span><strong id="res-categoria">-</strong></div>
+                                <div><span>Quantidade</span><strong id="res-quantidade">-</strong></div>
+                                <div><span>Peso de Compra</span><strong id="res-peso-compra">-</strong></div>
+                                <div><span>Preço de Compra</span><strong id="res-preco-compra">-</strong></div>
+                                <div><span>Custo Total Compra</span><strong id="res-custo-total-compra">-</strong></div>
+                            </div>
+                        </div>
+
+                        <div class="report-card">
+                            <h4>Resultado Financeiro</h4>
+                            <div class="info-list">
+                                <div><span>Receita Bruta</span><strong id="res-receita-bruta">-</strong></div>
+                                <div><span>Total de Impostos</span><strong id="res-total-impostos">-</strong></div>
+                                <div><span>Receita Líquida</span><strong id="res-receita-liquida">-</strong></div>
+                                <div><span>Gastos de Criação</span><strong id="res-gastos-criacao">-</strong></div>
+                                <div><span>Custo Total</span><strong id="res-custo-total">-</strong></div>
+                                <div><span>Lucro Líquido</span><strong id="res-lucro-liquido">-</strong></div>
+                            </div>
+                        </div>
+
+                        <div class="report-card full-width">
+                            <h4>Análise Operacional</h4>
+                            <div class="info-list compact">
+                                <div><span>Lucro por Cabeça</span><strong id="res-lucro-cabeca">-</strong></div>
+                                <div><span>Ponto de Equilíbrio</span><strong id="res-ponto-equilibrio">-</strong></div>
+                                <div><span>Animais Refugo</span><strong id="res-refugo">-</strong></div>
+                                <div><span>Valor Refugo</span><strong id="res-valor-refugo">-</strong></div>
+                            </div>
+                            <p id="res-analise" class="analise-texto">Aguardando o relatório do lote...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="historico" class="pagina" style="display: none;">
+            <div class="container">
+                <h2>Histórico de Lotes</h2>
+                <div class="card">
+                    <div id="historico-lista" class="historico-lista"></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer>
+        <p>&copy; 2024 Sistema de Gestão Pecuária | Todos os direitos reservados</p>
+    </footer>
+
+    <!-- SCRIPT -->
+    <script src="script.js"></script>
+</body>
+</html>
